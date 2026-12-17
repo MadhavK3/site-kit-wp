@@ -27,6 +27,7 @@ import {
 } from '@/js/googlesitekit/datastore/user/constants';
 import { getMetaCapabilityPropertyName } from '@/js/googlesitekit/datastore/util/permissions';
 import { MODULE_SLUG_ANALYTICS_4 } from '@/js/modules/analytics-4/constants';
+import { benchmarkingInsightEndpoint } from '@/js/modules/analytics-4/components/traffic-overview/test-utils';
 import {
 	benchmarkingInsight,
 	decodedBenchmarkingResponse,
@@ -53,9 +54,7 @@ describe( 'useBenchmarkingInsight', () => {
 	const benchmarkingDataEndpoint = new RegExp(
 		'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-data'
 	);
-	const insightEndpoint = new RegExp(
-		'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
-	);
+	const insightEndpoint = benchmarkingInsightEndpoint;
 
 	const internalServerError = {
 		code: 'internal_server_error',

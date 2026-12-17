@@ -32,6 +32,7 @@ import {
 	conversionInsightsEndpoint,
 	conversionInsightsFeedbackEndpoint,
 } from '@/js/modules/analytics-4/components/site-goals/test-utils';
+import { benchmarkingInsightEndpoint } from '@/js/modules/analytics-4/components/traffic-overview/test-utils';
 import { conversionInsight } from '@/js/modules/analytics-4/datastore/__fixtures__';
 import { DAY_IN_SECONDS, HOUR_IN_SECONDS } from '@/js/util';
 import {
@@ -1127,9 +1128,6 @@ describe( 'modules/analytics-4 conversion-insights', () => {
 				reason: 'DAILY_CAP',
 				retryAfter: 7200,
 			} );
-			const benchmarkingInsightEndpoint = new RegExp(
-				'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
-			);
 			const dates = {
 				startDate: '2026-10-05',
 				endDate: '2026-11-01',

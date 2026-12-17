@@ -41,6 +41,7 @@ import {
 } from '@/js/modules/analytics-4/components/traffic-overview/reportOptions';
 import {
 	KEY_FACTORS,
+	benchmarkingInsightEndpoint,
 	createBenchmarkingResponse,
 	createBreakdownReport,
 	createBreakdownValues,
@@ -102,9 +103,6 @@ const reportEndpoint = new RegExp(
 );
 const benchmarkingDataEndpoint = new RegExp(
 	'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-data'
-);
-const benchmarkingInsightEndpoint = new RegExp(
-	'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
 );
 
 /** A 28-day range, and the 28 days before it. */

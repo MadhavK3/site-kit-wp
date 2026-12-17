@@ -29,7 +29,10 @@ import {
 	setStorageOrder,
 } from '@/js/googlesitekit/api/cache';
 import { CORE_USER } from '@/js/googlesitekit/datastore/user/constants';
-import { benchmarkingInsightFeedbackEndpoint } from '@/js/modules/analytics-4/components/traffic-overview/test-utils';
+import {
+	benchmarkingInsightEndpoint,
+	benchmarkingInsightFeedbackEndpoint,
+} from '@/js/modules/analytics-4/components/traffic-overview/test-utils';
 import { benchmarkingData } from '@/js/modules/analytics-4/datastore/__fixtures__';
 import { BenchmarkingInsight } from '@/js/modules/analytics-4/utils/benchmarking/types';
 import { DAY_IN_SECONDS, HOUR_IN_SECONDS } from '@/js/util';
@@ -1631,9 +1634,7 @@ describe( 'modules/analytics-4 benchmarking', () => {
 		const payload = 'eyJsb2NhbGUiOiJlbl9VUyJ9.c2lnbmF0dXJl';
 		const otherPayload = 'eyJsb2NhbGUiOiJkZV9ERSJ9.c2lnbmF0dXJl';
 
-		const insightEndpoint = new RegExp(
-			'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
-		);
+		const insightEndpoint = benchmarkingInsightEndpoint;
 
 		const runningOperation = { done: false, state: 'RUNNING' };
 		const succeededOperation = {

@@ -32,6 +32,7 @@ import {
 import { getMetaCapabilityPropertyName } from '@/js/googlesitekit/datastore/util/permissions';
 import { getTotalsReportArgs } from '@/js/modules/analytics-4/components/traffic-overview/reportOptions';
 import {
+	benchmarkingInsightEndpoint,
 	benchmarkingInsightFeedbackEndpoint,
 	createBenchmarkingResponse,
 	getSectionClassNames,
@@ -2230,9 +2231,7 @@ describe( 'TypicalTrafficOverviewPanel', () => {
 			'.googlesitekit-traffic-overview__traffic-insight';
 		const keyFactorsInsightSelector =
 			'.googlesitekit-traffic-overview__key-factors-insight';
-		const insightEndpoint = new RegExp(
-			'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
-		);
+		const insightEndpoint = benchmarkingInsightEndpoint;
 
 		beforeEach( () => {
 			// With the typicalTraffic feature, the panel waits for the

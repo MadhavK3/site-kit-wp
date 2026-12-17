@@ -1167,6 +1167,12 @@ export function provideBenchmarkingResponse(
 	);
 }
 
+// The datapoint that asks for a traffic insight, and reads its generation.
+// It ends on `(\?|$)`, so it never matches `benchmarking-insight-feedback`.
+export const benchmarkingInsightEndpoint = new RegExp(
+	'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight(\\?|$)'
+);
+
 // The datapoint that takes each vote on the traffic insight.
 export const benchmarkingInsightFeedbackEndpoint = new RegExp(
 	'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight-feedback'
